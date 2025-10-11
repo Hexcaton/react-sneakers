@@ -1,4 +1,10 @@
-function Drawer({ onClickClose, onItemRemove, items = [] }) {
+import React from 'react'
+import { DrawerProps } from '../../types'
+
+function Drawer({ onClickClose, onItemRemove, items = [] }: DrawerProps): React.ReactElement {
+  const totalPrice = items.reduce((sum, item) => sum + item.price, 0)
+  const tax = Math.round(totalPrice * 0.05)
+  
   return (
     <div className='overlay'>
       <div className='drawer'>
@@ -15,41 +21,21 @@ function Drawer({ onClickClose, onItemRemove, items = [] }) {
         {items.length > 0 ? (
           <div>
             <div className='items'>
-              {items.map((items) => (
-                <div className='cartItem d-flex align-center mb-20 '>
+              {items.map((item) => (
+                <div key={item.id} className='cartItem d-flex align-center mb-20 '>
                   <div
                     className='cartItemImg'
-                    style={{ backgroundImage: `url(${items.imgURL})` }}
+                    style={{ backgroundImage: `url(${item.imgURL})` }}
                   ></div>
                   <div className='mr-20 flex'>
-                    <p>{items.name} </p>
-                    <b>{items.price} kzt.</b>
+                    <p>{item.name} </p>
+                    <b>{item.price} kzt.</b>
                   </div>
                   <img
                     className='removeBtn'
                     src='/img/remove.svg'
                     alt='remove'
-                    onClick={() => onItemRemove(items.id)}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className='items'>
-              {items.map((items) => (
-                <div className='cartItem d-flex align-center mb-20 '>
-                  <div
-                    className='cartItemImg'
-                    style={{ backgroundImage: `url(${items.imgURL})` }}
-                  ></div>
-                  <div className='mr-20 flex'>
-                    <p>{items.name} </p>
-                    <b>{items.price} kzt.</b>
-                  </div>
-                  <img
-                    className='removeBtn'
-                    src='/img/remove.svg'
-                    alt='remove'
-                    onClick={() => onItemRemove(items.id)}
+                    onClick={() => onItemRemove(item.id)}
                   />
                 </div>
               ))}
@@ -59,12 +45,12 @@ function Drawer({ onClickClose, onItemRemove, items = [] }) {
                 <li>
                   <span>Итого:</span>
                   <div></div>
-                  <b>70000 kzt.</b>
+                  <b>{totalPrice} kzt.</b>
                 </li>
                 <li>
                   <span>Налог 5%:</span>
                   <div></div>
-                  <b>3500 kzt.</b>
+                  <b>{tax} kzt.</b>
                 </li>
               </ul>
               <button className='greenButton'>

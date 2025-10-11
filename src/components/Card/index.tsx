@@ -1,23 +1,19 @@
 import styles from './Card.module.scss'
 import React from 'react'
+import { CardProps } from '../../types'
 
-function Card({ name, price, imgURL, toFavorite, toCart }) {
-  const [addToCart, setAddToCart] = React.useState(false)
-  const [addToFavorite, setAddToFavorite] = React.useState(false)
+function Card({ name, price, imgURL, toFavorite, toCart, isInCart = false }: CardProps): React.ReactElement {
+  const [addToFavorite, setAddToFavorite] = React.useState<boolean>(false)
 
-  const onClickPlus = () => {
+  const onClickPlus = (): void => {
     toCart({ name, price, imgURL })
-    setAddToCart(!addToCart)
   }
 
-  const onClickHeart = () => {
+  const onClickHeart = (): void => {
     toFavorite({ name, price, imgURL })
     setAddToFavorite(!addToFavorite)
   }
 
-  React.useEffect(() => {
-    console.log('changed')
-  }, [addToCart])
 
   return (
     <div className={styles.card}>
@@ -34,7 +30,7 @@ function Card({ name, price, imgURL, toFavorite, toCart }) {
 
         <img
           className={styles.plus}
-          src={addToCart ? '/img/checked.svg' : '/img/check.svg'}
+          src={isInCart ? '/img/checked.svg' : '/img/check.svg'}
           alt='addToCart'
           onClick={onClickPlus}
         />
